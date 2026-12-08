@@ -15,6 +15,9 @@ SENTENCE = (
 
 
 def main():
+    # Gate: the entry must be 1-240 chars, not only whitespace.
+    if not 1 <= len(SENTENCE) <= 240 or not SENTENCE.strip():
+        raise SystemExit("entry sentence outside the 1-240 char gate")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(SENTENCE)
